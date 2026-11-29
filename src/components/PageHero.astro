@@ -1,0 +1,19 @@
+---
+// Kopfbereich der Unterseiten: ruhig, links ausgerichtet, Lebensbaum leise am Rand.
+import Lebensbaum from './Lebensbaum.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<section class="relative overflow-hidden pb-14 pt-32 md:pb-20 md:pt-44">
+  <Lebensbaum class="pointer-events-none absolute -right-20 top-20 hidden w-[24rem] text-gold-500/20 md:block lg:right-[calc((100vw-72rem)/2)]" />
+  <div class="relative mx-auto max-w-6xl px-5 lg:px-8">
+    <h1 class="max-w-[42rem] text-4xl md:text-5xl">{title}</h1>
+    {subtitle && <p class="lead mt-6 max-w-[36rem]">{subtitle}</p>}
+  </div>
+</section>

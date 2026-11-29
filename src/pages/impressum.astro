@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+
+// Vor dem Livegang: Anschrift in site.ts eintragen, ggf. USt-IdNr. ergänzen, rechtlich prüfen lassen.
+---
+
+<BaseLayout title="Impressum" description={`Impressum – ${site.name}, ${site.owner}.`}>
+  <PageHero title="Impressum" />
+
+  <section class="py-14 md:py-20">
+    <div class="mx-auto max-w-6xl space-y-10 px-5 text-ink-muted lg:px-8 [&>div]:max-w-[42rem]">
+      <div>
+        <h2 class="mb-2 text-xl">Angaben gemäß § 5 DDG</h2>
+        <p>
+          {site.owner}<br />
+          {site.name}<br />
+          {site.address.street}<br />
+          {site.address.zip} {site.address.city}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-xl">Kontakt</h2>
+        <p>
+          Telefon: <a href={`tel:${site.phone.href}`} class="text-moss hover:underline">{site.phone.display}</a><br />
+          Mobil: <a href={`tel:${site.mobile.href}`} class="text-moss hover:underline">{site.mobile.display}</a><br />
+          E-Mail: <a href={`mailto:${site.email}`} class="break-all text-moss hover:underline">{site.email}</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-xl">Verantwortlich für den Inhalt</h2>
+        <p>{site.owner}, Anschrift wie oben.</p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-xl">Hinweis zu den Methoden</h2>
+        <p>
+          Die angebotenen Methoden sind energetische Anwendungen. Sie ersetzen keine ärztliche Diagnose oder
+          Behandlung. Es wird ausdrücklich kein Heilversprechen abgegeben.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-xl">Markenhinweis</h2>
+        <p>
+          Emotion Code®, Body Code® und Belief Code® sind eingetragene Marken von Discover Healing
+          (Dr. Bradley Nelson). Die Nennung dient der Beschreibung der angewandten Methoden.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-xl">Haftung für Inhalte</h2>
+        <p>
+          Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
+          und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-2 text-xl">Urheberrecht</h2>
+        <p>
+          Die auf dieser Website veröffentlichten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Jede
+          Verwertung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung der
+          jeweiligen Rechteinhaberin.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

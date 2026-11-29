@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import AnfrageForm from '../components/AnfrageForm.astro';
+import { site } from '../config/site';
+
+const fuer = [
+  { value: 'mich', label: 'Für mich', checked: true },
+  { value: 'mein Tier', label: 'Für mein Tier' },
+  { value: 'noch offen', label: 'Weiß ich noch nicht' },
+];
+---
+
+<BaseLayout title="Kontakt" description={`Kontakt zu ${site.owner} – ${site.name}. Telefon ${site.mobile.display} oder ${site.phone.display}.`}>
+  <PageHero
+    title="Melden Sie sich gerne unverbindlich."
+    subtitle="Am schnellsten erreichen Sie mich telefonisch. Oder Sie schreiben mir, dann rufe ich zurück."
+  />
+
+  <section class="pb-24 md:pb-32">
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_1.35fr] lg:gap-20 lg:px-8">
+      <div>
+        <dl class="space-y-8">
+          <div>
+            <dt class="text-[1rem] text-ink-muted">Mobil</dt>
+            <dd class="mt-1"><a href={`tel:${site.mobile.href}`} class="text-3xl font-medium tracking-[-0.015em] text-moss transition-colors hover:text-forest">{site.mobile.display}</a></dd>
+          </div>
+          <div>
+            <dt class="text-[1rem] text-ink-muted">Festnetz</dt>
+            <dd class="mt-1"><a href={`tel:${site.phone.href}`} class="text-3xl font-medium tracking-[-0.015em] text-moss transition-colors hover:text-forest">{site.phone.display}</a></dd>
+          </div>
+          <div>
+            <dt class="text-[1rem] text-ink-muted">E-Mail</dt>
+            <dd class="mt-1"><a href={`mailto:${site.email}`} class="link break-all text-lg">{site.email}</a></dd>
+          </div>
+        </dl>
+
+        <p class="mt-12 max-w-[26rem] border-t border-ink/10 pt-6 text-[1rem] text-ink-muted">
+          Sitzungen finden vor Ort nach Terminabsprache statt oder aus der Ferne per Festnetz oder Handy.
+          Für Menschen und Tiere.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-stone-light p-6 sm:p-10">
+        <h2 class="text-2xl">Nachricht schreiben</h2>
+        <p class="mt-2 text-[1rem] text-ink-muted">Felder mit * brauche ich, um Ihnen antworten zu können.</p>
+        <div class="mt-8">
+          <AnfrageForm id="form-kontakt" betreff="Anfrage über die Website – Claras Energietempel" submitLabel="Nachricht senden">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="form-label" for="kt-name">Name *</label>
+                <input class="form-input" id="kt-name" name="name" type="text" required autocomplete="name" />
+              </div>
+              <div>
+                <label class="form-label" for="kt-telefon">Telefon</label>
+                <input class="form-input" id="kt-telefon" name="telefon" type="tel" autocomplete="tel" />
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="kt-email">E-Mail *</label>
+              <input class="form-input" id="kt-email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <fieldset>
+              <legend class="form-label">Die Sitzung ist …</legend>
+              <div class="flex flex-wrap gap-2">
+                {fuer.map((f) => (
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fuer" value={f.value} class="peer sr-only" checked={f.checked} />
+                    <span class="inline-flex min-h-[2.75rem] items-center rounded-full border border-ink/15 bg-white px-4 text-[1rem] transition peer-checked:border-moss peer-checked:bg-moss peer-checked:text-stone-light peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500 peer-focus-visible:ring-offset-2 active:scale-[0.97]">
+                      {f.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <label class="form-label" for="kt-nachricht">Nachricht *</label>
+              <textarea class="form-input resize-y" id="kt-nachricht" name="nachricht" rows="5" required aria-describedby="kt-hinweis"></textarea>
+              <p id="kt-hinweis" class="mt-2 text-sm text-ink-muted">Gesundheitliche Details besprechen wir lieber persönlich am Telefon.</p>
+            </div>
+          </AnfrageForm>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

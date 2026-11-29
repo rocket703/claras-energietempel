@@ -1,0 +1,26 @@
+---
+// Lebensbaum (zentrales Motiv aus dem Logo): runde Krone im Sonnenblumen-Muster,
+// sich verjüngende Äste, gespiegelte Wurzeln. Formen kommen aus src/lib/lebensbaum.mjs. Koordinaten: 200 × 200.
+import { lebensbaum, blattPfad } from '../lib/lebensbaum.mjs';
+
+interface Props {
+  class?: string;
+  /** Baum wächst beim Laden (nur im Kopfbereich verwenden) */
+  animate?: boolean;
+  /** Weniger, größere Blätter – für kleine Größen (Logo, Favicon) */
+  simple?: boolean;
+}
+
+const { class: className, animate = false, simple = false } = Astro.props;
+const baum = lebensbaum({ detail: simple ? 'einfach' : 'voll' });
+---
+
+<svg class={className} viewBox="0 0 200 200" fill="none" aria-hidden="true">
+  <path d={baum.stamm} fill="currentColor" class:list={[animate && 'stamm-in']} />
+  <g class:list={[animate && 'grow-in']} stroke="currentColor" stroke-linecap="round">
+    {[...baum.aeste, ...baum.wurzeln].map((a) => <path d={a.d} stroke-width={a.w} pathLength="1" />)}
+  </g>
+  <g class:list={[animate && 'krone-in']} fill="currentColor">
+    {baum.blaetter.map((b) => <path d={blattPfad(b.l, b.b)} transform={`translate(${b.x} ${b.y}) rotate(${b.rot})`} opacity={b.o} />)}
+  </g>
+</svg>

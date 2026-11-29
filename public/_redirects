@@ -1,0 +1,3 @@
+# Weiterleitungen (Cloudflare Pages). Bei einem Relaunch alte URLs hier auf neue Seiten umleiten, z. B.:
+# /alte-seite     /neue-seite     301
+# /events/*       /#termine       301

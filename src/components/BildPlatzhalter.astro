@@ -1,0 +1,23 @@
+---
+// Platzhalter für Fotos (Porträt Clarissa mit Hund, Behandlungsraum …).
+// Beim Einrichten durch <Image src={…} /> aus astro:assets ersetzen – Seitenverhältnis beibehalten.
+import Lebensbaum from './Lebensbaum.astro';
+
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<div
+  class:list={['relative overflow-hidden bg-gradient-to-br from-gold-200/60 via-stone-deep to-moss-light', className]}
+  role="img"
+  aria-label={`Platzhalter: ${label}`}
+>
+  <Lebensbaum class="absolute left-1/2 top-1/2 w-[70%] -translate-x-1/2 -translate-y-1/2 text-gold-500/40" simple />
+  <span class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-stone-light/90 px-3.5 py-1.5 text-sm text-gold-700 backdrop-blur-sm">
+    Foto: {label}
+  </span>
+</div>

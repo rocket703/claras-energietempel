@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Emblem from '../components/Emblem.astro';
+import Lebensbaum from '../components/Lebensbaum.astro';
+import BildPlatzhalter from '../components/BildPlatzhalter.astro';
+import { site } from '../config/site';
+import { methoden, fuerWen, anwendungen, ablauf, faq, stimmen } from '../data/inhalte';
+
+if (stimmen.some((s) => s.platzhalter)) {
+  console.warn('⚠ Startseite: Kundenstimmen sind noch Platzhalter (src/data/inhalte.ts → stimmen).');
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.href,
+  email: site.email,
+  telephone: site.phone.href,
+  founder: { '@type': 'Person', name: site.owner },
+  knowsAbout: methoden.map((m) => m.title),
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+};
+
+// Wegweiser am Desktop: zeigt, in welchem Abschnitt man gerade ist
+const wegpunkte = [
+  { id: 'wer', label: 'Wer ich bin' },
+  { id: 'methoden', label: 'Die Methoden' },
+  { id: 'fuer-wen', label: 'Für wen' },
+  { id: 'ablauf', label: 'Ablauf' },
+  { id: 'stimmen', label: 'Stimmen' },
+  { id: 'fragen', label: 'Fragen' },
+  { id: 'kontakt', label: 'Kontakt' },
+];
+---
+
+<BaseLayout title={`${site.name} – Emotion Code®, Body Code® & Belief Code® | ${site.owner}`} rawTitle>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Kopfbereich: der Lebensbaum ist das eine große Bild der Seite -->
+  <section id="start" class="relative overflow-hidden pb-20 pt-28 md:pb-28 lg:pt-32">
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6 lg:px-8">
+      <!-- Emblem ragt rechts über den Rand hinaus (Seite schneidet es an) -->
+      <div class="pointer-events-none mx-auto w-[min(78vw,22rem)] lg:order-last lg:mx-0 lg:-mr-28 lg:w-[38rem] xl:-mr-44 xl:w-[42rem]">
+        <Emblem animate decorative class="text-ink" />
+      </div>
+      <div class="max-w-[38rem]">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl">Finden Sie Ihr inneres Gleichgewicht.</h1>
+        <p class="lead mt-7 max-w-[34rem]">
+          Ich bin {site.owner} und begleite Menschen und Tiere mit dem Emotion Code®, Body Code® und Belief Code®.
+          Sanft, vertraulich und in Ihrem Tempo, bei mir vor Ort oder aus der Ferne per Telefon.
+        </p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="/kontakt" class="btn-primary">Unverbindlich anfragen</a>
+          <a href={`tel:${site.mobile.href}`} class="btn-quiet">
+            <svg class="h-[1.1rem] w-[1.1rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" /><path stroke-linecap="round" d="M11 18h2" /></svg>
+            {site.mobile.display}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-5 lg:grid lg:grid-cols-[9.5rem_1fr] lg:gap-14 lg:px-8">
+    <!-- Wegweiser: fest in der Fenstermitte (siehe .wayfinder); die Spalte hält ihm den Platz frei -->
+    <div class="hidden lg:block" aria-hidden="true"></div>
+    <nav id="wegweiser" class="wayfinder hidden lg:block" aria-label="Abschnitte dieser Seite">
+      <ol class="border-l border-gold-500">
+        {wegpunkte.map((w) => (
+          <li class="-ml-[calc(0.3125rem+0.5px)]"><a href={`#${w.id}`} class="waypoint" data-waypoint={w.id}>{w.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="min-w-0">
+      <!-- WER -->
+      <section id="wer" data-section class="grid items-center gap-12 border-t border-ink/10 py-20 md:grid-cols-[2fr_3fr] md:gap-16 md:py-28">
+        <div>
+          <h2 class="text-3xl md:text-4xl">Wer bin ich und warum begeistert mich diese Methode?</h2>
+          <div class="mt-8 max-w-[36rem] space-y-5 text-ink-muted">
+            <p>
+              2020 durfte ich erleben, wie der Emotion Code® unserem Hund half, eingeschlossene Emotionen zu lösen.
+              Das Ergebnis hat mich begeistert.
+            </p>
+            <p>Sofort kam bei mir der Wunsch auf, diese Art der Energiearbeit zu lernen.</p>
+            <p>
+              Heute bin ich in allen drei Stufen zertifiziert und begleite Menschen und Tiere dabei, Blockaden zu
+              lösen und mehr Leichtigkeit in ihr Leben zu bringen.
+            </p>
+          </div>
+          <a href="/ueber-mich" class="link mt-8 inline-block">Mehr über mich</a>
+        </div>
+        <figure class="mx-auto w-full max-w-[19rem] md:order-first md:max-w-none">
+          <BildPlatzhalter label="Clarissa mit Hund" class="aspect-[4/5] rounded-b-lg rounded-t-full" />
+          <figcaption class="mt-4 text-sm text-ink-muted">{site.owner} mit ihrem Hund, mit dem alles begann.</figcaption>
+        </figure>
+      </section>
+
+      <!-- WAS: drei Stufen, die aufeinander aufbauen -->
+      <section id="methoden" data-section class="border-t border-ink/10 py-20 md:py-28">
+        <h2 class="max-w-[34rem] text-3xl md:text-4xl">Drei Stufen, die aufeinander aufbauen</h2>
+        <p class="lead mt-6 max-w-[36rem]">
+          Alle drei Methoden gehen auf Dr. Bradley Nelson zurück. In der Sitzung zeigt sich, welche Stufe Sie gerade brauchen.
+          Das müssen Sie vorher nicht wissen.
+        </p>
+
+        <ol class="mt-14">
+          {methoden.map((m, i) => (
+            <li
+              id={m.id}
+              class="grid gap-3 border-t border-ink/10 py-9 md:grid-cols-[6rem_minmax(0,15rem)_minmax(0,1fr)] md:gap-8"
+             
+            >
+              <span class="text-sm text-gold-700 md:pt-3">Stufe {i + 1}</span>
+              <div>
+                <h3 class="text-2xl md:text-3xl">{m.title}</h3>
+                <p class="mt-2 text-[1rem] text-ink-muted">{m.claim}</p>
+              </div>
+              <p class="max-w-[34rem] text-ink-muted md:pt-1.5">{m.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- MIT WEM -->
+      <section id="fuer-wen" data-section class="relative overflow-hidden rounded-xl bg-forest px-6 py-16 text-stone sm:px-10 md:px-14 md:py-20">
+        <Lebensbaum class="pointer-events-none absolute -bottom-28 -right-20 w-[30rem] text-gold-300/10" />
+        <div class="relative">
+          <h2 class="max-w-[30rem] text-3xl !text-stone md:text-4xl">Für wen ist diese Methode geeignet?</h2>
+          <div class="mt-12 grid gap-12 md:grid-cols-2 md:gap-14">
+            <div>
+              <h3 class="text-xl !text-gold-300">Für Menschen und Tiere</h3>
+              <ul class="leaf-list mt-6 space-y-4 text-stone/85">
+                {fuerWen.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-xl !text-gold-300">Anwendungsgebiete</h3>
+              <ul class="leaf-list mt-6 space-y-4 text-stone/85">
+                {anwendungen.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABLAUF -->
+      <section id="ablauf" data-section class="py-20 md:py-28">
+        <h2 class="text-3xl md:text-4xl">Wie läuft eine Sitzung ab?</h2>
+
+        <ol class="mt-12 max-w-[40rem]">
+          {ablauf.map((s, i) => (
+            <li class="relative grid grid-cols-[3rem_1fr] gap-6 pb-10 last:pb-0">
+              {i < ablauf.length - 1 && <span class="absolute bottom-0 left-6 top-12 w-px bg-gold-300" aria-hidden="true"></span>}
+              <span class="flex h-12 w-12 items-center justify-center rounded-full border border-gold-500 bg-stone-light font-display text-xl text-moss" aria-hidden="true">{i + 1}</span>
+              <div class="pt-2">
+                <h3 class="text-xl">{s.title}</h3>
+                <p class="mt-2 text-ink-muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p class="mt-16 max-w-[44rem] font-display text-2xl text-moss md:text-3xl">
+          Alles geschieht sanft, in Ihrem Tempo und im Einklang mit Ihrem eigenen System. Vertraulich, individuell
+          und getragen von Achtsamkeit.
+        </p>
+
+        <div class="mt-14 grid max-w-[44rem] gap-4 sm:grid-cols-2">
+          <div class="rounded-lg bg-stone-light p-6">
+            <svg class="h-6 w-6 text-gold-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 4l9 6.5M5 9v10h14V9M10 19v-5h4v5" /></svg>
+            <h3 class="mt-4 text-xl">Vor Ort</h3>
+            <p class="mt-1.5 text-[1rem] text-ink-muted">Ganz persönlich und in ruhiger Atmosphäre, nach Terminabsprache.</p>
+          </div>
+          <div class="rounded-lg bg-stone-light p-6">
+            <svg class="h-6 w-6 text-gold-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.5 1.21l-2.26 1.13a11 11 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z" /></svg>
+            <h3 class="mt-4 text-xl">Aus der Ferne</h3>
+            <p class="mt-1.5 text-[1rem] text-ink-muted">Bequem von zu Hause aus, per Festnetz oder Handy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STIMMEN -->
+      <section id="stimmen" data-section class="border-t border-ink/10 py-20 md:py-28">
+        <h2 class="text-3xl md:text-4xl">Was andere erlebt haben</h2>
+        <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          {stimmen.map((s) => (
+            <figure
+              class:list={[
+                'flex flex-col',
+                s.platzhalter && 'rounded-lg border-2 border-dashed border-gold-500 p-5',
+              ]}
+            >
+              {s.platzhalter && <span class="mb-3 self-start rounded-full bg-gold-200 px-3 py-1 text-sm text-gold-700">Platzhalter</span>}
+              <svg class="h-8 w-8 text-gold-500" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M13 8c-5 1.5-8 5.5-8 11v5h8v-8H9c0-3.3 1.6-5.5 4.6-6.6L13 8zm14 0c-5 1.5-8 5.5-8 11v5h8v-8h-4c0-3.3 1.6-5.5 4.6-6.6L27 8z" /></svg>
+              <blockquote class="mt-4 flex-1">
+                <p class:list={['text-lg text-ink', s.platzhalter && 'italic text-ink-muted']}>{s.text}</p>
+              </blockquote>
+              <figcaption class="mt-6 border-t border-ink/10 pt-4">
+                <span class="block font-semibold text-ink">{s.name}</span>
+                <span class="block text-[1rem] text-ink-muted">{s.kontext}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mt-10 max-w-[44rem] text-sm text-ink-muted">
+          Persönliche Erfahrungen einzelner Menschen. Sie sind kein Heilversprechen, jede Sitzung verläuft individuell.
+        </p>
+      </section>
+
+      <!-- FRAGEN -->
+      <section id="fragen" data-section class="border-t border-ink/10 py-20 md:py-28">
+        <h2 class="text-3xl md:text-4xl">Häufige Fragen</h2>
+        <div class="mt-10 max-w-[46rem] border-b border-ink/10">
+          {faq.map((f) => (
+            <details class="faq-item border-t border-ink/10">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-xl text-ink">{f.frage}</h3>
+                <span class="faq-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink/5 text-moss" aria-hidden="true">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="2" d="M12 5v14M5 12h14" /></svg>
+                </span>
+              </summary>
+              <p class="max-w-[38rem] pb-7 text-ink-muted">{f.antwort}</p>
+            </details>
+          ))}
+        </div>
+        <p class="mt-8 max-w-[46rem] rounded-md bg-stone-deep px-5 py-4 text-[1rem] text-ink-muted">
+          <strong class="font-semibold text-ink">Hinweis:</strong> Die hier angebotenen Methoden sind energetische
+          Anwendungen und ersetzen keine ärztliche Diagnose oder Behandlung. Es wird ausdrücklich kein Heilversprechen abgegeben.
+        </p>
+      </section>
+
+      <!-- KONTAKT: die Nummern selbst sind das Gestaltungselement -->
+      <section id="kontakt" data-section class="border-t border-ink/10 pb-24 pt-20 md:pb-32 md:pt-28">
+        <h2 class="text-3xl md:text-4xl">Habe ich Ihr Interesse geweckt?</h2>
+        <p class="lead mt-5 max-w-[34rem]">Haben Sie Fragen? Dann melden Sie sich gerne unverbindlich bei mir.</p>
+
+        <dl class="mt-12 grid gap-8 sm:grid-cols-2">
+          <div>
+            <dt class="text-[1rem] text-ink-muted">Mobil</dt>
+            <dd class="mt-1"><a href={`tel:${site.mobile.href}`} class="text-3xl font-medium tracking-[-0.015em] text-moss transition-colors hover:text-forest md:text-4xl">{site.mobile.display}</a></dd>
+          </div>
+          <div>
+            <dt class="text-[1rem] text-ink-muted">Festnetz</dt>
+            <dd class="mt-1"><a href={`tel:${site.phone.href}`} class="text-3xl font-medium tracking-[-0.015em] text-moss transition-colors hover:text-forest md:text-4xl">{site.phone.display}</a></dd>
+          </div>
+        </dl>
+        <p class="mt-10 text-ink-muted">
+          Lieber schriftlich? <a href="/kontakt" class="link">Nachricht schreiben</a> oder per E-Mail an
+          <a href={`mailto:${site.email}`} class="link break-all">{site.email}</a>
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Wegweiser: aktiven Abschnitt markieren
+    const links = new Map(
+      [...document.querySelectorAll<HTMLAnchorElement>('[data-waypoint]')].map((a) => [a.dataset.waypoint, a]),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => {
+            a.classList.remove('is-active');
+            a.removeAttribute('aria-current');
+          });
+          const a = links.get(e.target.id);
+          a?.classList.add('is-active');
+          a?.setAttribute('aria-current', 'location');
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    document.querySelectorAll('[data-section]').forEach((s) => observer.observe(s));
+
+    // Wegweiser einblenden, sobald der Kopfbereich die Fenstermitte verlassen hat,
+    // und ausblenden, bevor er den Footer überdecken würde
+    const wegweiser = document.getElementById('wegweiser');
+    let heroDa = true;
+    let footerDa = false;
+    const zeigen = () => wegweiser?.classList.toggle('is-visible', !heroDa && !footerDa);
+    new IntersectionObserver(([e]) => { heroDa = e.isIntersecting; zeigen(); }, { rootMargin: '-50% 0px 0px 0px' })
+      .observe(document.getElementById('start')!);
+    new IntersectionObserver(([e]) => { footerDa = e.isIntersecting; zeigen(); }, { rootMargin: '0px 0px -35% 0px' })
+      .observe(document.querySelector('footer')!);
+  </script>
+</BaseLayout>

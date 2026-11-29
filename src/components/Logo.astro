@@ -1,0 +1,24 @@
+---
+// Kopf-/Fußzeilen-Logo: kleiner Lebensbaum im Kreis + Schriftzug.
+// Liegt später ein Logo als Vektordatei vor: nach src/assets/ legen und hier einbinden.
+import Lebensbaum from './Lebensbaum.astro';
+
+interface Props {
+  class?: string;
+  /** Inhaberin unter dem Namen anzeigen */
+  sub?: boolean;
+}
+
+const { class: className, sub = false } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-3', className]}>
+  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-1 ring-gold-500/70">
+    <Lebensbaum class="h-8 w-8 text-gold-500" simple />
+  </span>
+  <span class="flex flex-col leading-none">
+    <span class="font-display text-[0.8rem] tracking-[0.3em] opacity-75">CLARA’S</span>
+    <span class="mt-0.5 font-display text-[1.4rem] tracking-[0.02em]">Energietempel</span>
+    {sub && <span class="mt-2 text-sm opacity-70">Clarissa Apel</span>}
+  </span>
+</span>

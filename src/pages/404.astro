@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lebensbaum from '../components/Lebensbaum.astro';
+---
+
+<BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
+  <section class="pb-24 pt-36 md:pb-32 md:pt-44">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1.4fr_1fr] lg:px-8">
+      <div>
+        <h1 class="text-4xl md:text-5xl">Diese Seite gibt es nicht.</h1>
+        <p class="lead mt-6 max-w-[32rem]">
+          Vielleicht hat sich die Adresse geändert oder es steckt ein Tippfehler darin. Von hier aus geht es weiter:
+        </p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="/" class="btn-primary">Zur Startseite</a>
+          <a href="/kontakt" class="btn-quiet">Kontakt</a>
+        </div>
+      </div>
+      <Lebensbaum class="mx-auto w-48 text-gold-500/50 md:w-72" />
+    </div>
+  </section>
+</BaseLayout>

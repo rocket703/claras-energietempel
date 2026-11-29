@@ -1,0 +1,33 @@
+---
+// Rundes Emblem wie auf dem Flyer-Titel: Kreis, Lebensbaum, Schriftzug auf dem Bogen.
+import Lebensbaum from './Lebensbaum.astro';
+
+interface Props {
+  class?: string;
+  animate?: boolean;
+  /** Rein dekorativ (z. B. im Kopfbereich, wo das Logo schon benannt ist) */
+  decorative?: boolean;
+}
+
+const { class: className, animate = false, decorative = false } = Astro.props;
+const a11y = decorative
+  ? { 'aria-hidden': 'true' }
+  : { role: 'img', 'aria-label': "Logo von Clara's Energietempel: Lebensbaum im Kreis" };
+const uid = `emblem-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={['relative aspect-square', className]} {...a11y}>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 240 240" aria-hidden="true">
+    <defs>
+      <path id={`${uid}-oben`} d="M38 120 A82 82 0 0 1 202 120" />
+      <path id={`${uid}-unten`} d="M26 120 A94 94 0 0 0 214 120" />
+    </defs>
+    <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="1.4" class="text-ink/70" />
+    <circle cx="120" cy="120" r="106" fill="none" stroke="currentColor" stroke-width="0.6" class="text-gold-500" />
+    <g class="font-display fill-ink" font-size="15" letter-spacing="6">
+      <text text-anchor="middle"><textPath href={`#${uid}-oben`} startOffset="50%">CLARA’S</textPath></text>
+      <text text-anchor="middle" font-size="14"><textPath href={`#${uid}-unten`} startOffset="50%">ENERGIETEMPEL</textPath></text>
+    </g>
+  </svg>
+  <Lebensbaum class="absolute inset-[17%] text-gold-500" animate={animate} />
+</div>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BildPlatzhalter from '../components/BildPlatzhalter.astro';
+import { site } from '../config/site';
+
+// Stationen – nur belegte Angaben aus dem Flyer. Bei Bedarf ergänzen (Jahr der Zertifizierungen etc.).
+const stationen = [
+  { zeit: '2020', text: 'Der Emotion Code® hilft unserem Hund, eingeschlossene Emotionen zu lösen. Damit beginnt mein Weg.' },
+  { zeit: 'Danach', text: 'Ausbildung im Emotion Code®, Body Code® und Belief Code® nach Dr. Bradley Nelson.' },
+  { zeit: 'Heute', text: `Zertifiziert in allen drei Stufen. Ich begleite Menschen und Tiere in ${site.name}.` },
+];
+---
+
+<BaseLayout
+  title="Über mich"
+  description={`${site.owner} – wie ich zum Emotion Code® kam und warum mich diese Art der Energiearbeit begeistert.`}
+>
+  <PageHero
+    title={`Ich bin ${site.owner.split(' ')[0]}.`}
+    subtitle="Ein Erlebnis mit unserem Hund hat mich zur Energiearbeit geführt."
+  />
+
+  <section class="pb-20 md:pb-28">
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-[1.4fr_1fr] md:gap-20 lg:px-8">
+      <div>
+        <div class="max-w-[36rem] space-y-6 text-lg text-ink-muted">
+          <p>
+            2020 durfte ich erleben, wie der Emotion Code® unserem Hund half, eingeschlossene Emotionen zu lösen.
+            Das Ergebnis hat mich begeistert.
+          </p>
+          <p>
+            Sofort kam bei mir der Wunsch auf, diese Art der Energiearbeit zu lernen. Aus der Neugier wurde eine
+            Herzensaufgabe: Ich habe mich im Emotion Code®, Body Code® und Belief Code® nach Dr. Bradley Nelson
+            ausbilden lassen.
+          </p>
+          <p>
+            Heute bin ich in allen drei Stufen zertifiziert und begleite Menschen und Tiere dabei, Blockaden zu
+            lösen und mehr Leichtigkeit in ihr Leben zu bringen.
+          </p>
+          <p>
+            Mir ist wichtig, dass Sie sich bei mir gut aufgehoben fühlen. Jede Sitzung ist vertraulich, individuell
+            und getragen von Achtsamkeit, ganz gleich, ob wir uns vor Ort treffen oder am Telefon verbunden sind.
+          </p>
+        </div>
+
+        <h2 class="mt-16 text-2xl">Mein Weg</h2>
+        <ol class="mt-8 max-w-[36rem]">
+          {stationen.map((s, i) => (
+            <li class="relative grid grid-cols-[6rem_1fr] gap-6 pb-8 last:pb-0">
+              {i < stationen.length - 1 && <span class="absolute bottom-0 left-[6.75rem] top-4 w-px bg-gold-300" aria-hidden="true"></span>}
+              <span class="font-display text-xl text-gold-700">{s.zeit}</span>
+              <p class="relative pl-6 text-ink-muted before:absolute before:left-[-0.3rem] before:top-[0.55em] before:h-2.5 before:w-2.5 before:rounded-full before:bg-gold-500">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <aside>
+        <div class="md:sticky md:top-28">
+          <BildPlatzhalter label="Porträt" class="mx-auto aspect-[4/5] max-w-[20rem] rounded-b-lg rounded-t-full md:max-w-none" />
+          <div class="mt-8 border-t border-ink/10 pt-6">
+            <h2 class="text-xl">Zertifiziert in allen drei Stufen</h2>
+            <ul class="mt-3 space-y-1 text-ink-muted">
+              <li>Emotion Code®</li>
+              <li>Body Code®</li>
+              <li>Belief Code®</li>
+            </ul>
+            <p class="mt-3 text-sm text-ink-muted">nach Dr. Bradley Nelson</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-ink/10 py-20 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 lg:px-8">
+      <h2 class="text-3xl">Lernen wir uns kennen.</h2>
+      <p class="lead mt-4 max-w-[34rem]">Rufen Sie mich an oder schreiben Sie mir, unverbindlich und in Ruhe.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={`tel:${site.mobile.href}`} class="btn-primary">Anrufen: {site.mobile.display}</a>
+        <a href="/#ablauf" class="btn-quiet">So läuft eine Sitzung ab</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

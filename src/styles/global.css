@@ -1,0 +1,245 @@
+/* Schriften selbst ausgeliefert (keine Verbindung zu Google – DSGVO) */
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Federkurve ohne Überschwingen (≈ Apple „damping 1.0“) */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    interpolate-size: allow-keywords;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-stone font-sans text-base text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display font-normal text-moss;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-gold-200 text-forest;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-stone;
+  }
+}
+
+@layer components {
+  /* Buttons: Rückmeldung sofort beim Drücken, nicht erst beim Loslassen */
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full px-7 text-base font-semibold;
+    transition: transform 120ms var(--ease-out), background-color 200ms, color 200ms, border-color 200ms;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    @apply btn bg-moss text-stone-light hover:bg-moss-dark;
+  }
+  .btn-quiet {
+    @apply btn border border-field text-ink hover:border-ink hover:bg-stone-light;
+  }
+  .btn-light {
+    @apply btn bg-stone-light text-forest hover:bg-white;
+  }
+
+  .link {
+    @apply font-semibold text-moss underline decoration-gold-500 decoration-1 underline-offset-[0.3em] transition-colors hover:text-forest hover:decoration-forest;
+  }
+
+  .lead {
+    @apply text-lg text-ink-muted;
+  }
+
+  /* Liste: Blatt statt Punkt */
+  .leaf-list > li {
+    @apply relative pl-8;
+  }
+  .leaf-list > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.5em] h-3 w-3 rounded-bl-none rounded-br-full rounded-tl-full rounded-tr-none bg-gold-500;
+  }
+
+  /* Kopfzeile: durchscheinendes Material, Inhalt läuft darunter; weicher Übergang statt harter Linie */
+  /* Leichte Weichzeichnung + fast deckender Grund: sieht gleich aus, kostet beim Scrollen kaum Leistung */
+  .site-header {
+    transition: background-color 250ms;
+  }
+  .site-header.is-scrolled {
+    background: rgb(237 238 231 / 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .site-header::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-full h-6 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(rgb(28 35 30 / 0.06), transparent);
+  }
+  .site-header.is-scrolled::after {
+    @apply opacity-100;
+  }
+  .nav-link {
+    @apply relative rounded-full px-3.5 py-2 text-[1rem] text-ink transition-colors hover:bg-ink/5;
+  }
+  .nav-link[aria-current='page'] {
+    @apply bg-ink/5 text-moss;
+  }
+
+  /* Mobiles Menü: wächst aus dem Menü-Knopf (oben rechts) heraus und kehrt dorthin zurück */
+  .menu-sheet {
+    transform-origin: top right;
+    transition: opacity 220ms var(--ease-out), transform 320ms var(--ease-out), visibility 0s linear 320ms;
+    opacity: 0;
+    transform: scale(0.96) translateY(-0.5rem);
+    visibility: hidden;
+  }
+  .menu-sheet.is-open {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* FAQ: Höhe weich animieren (wo der Browser es kann), Pfeil zeigt den Zustand */
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 380ms var(--ease-out), content-visibility 380ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+  .faq-item summary:active .faq-icon {
+    transform: scale(0.9);
+  }
+  .faq-icon {
+    transition: transform 300ms var(--ease-out), background-color 200ms;
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Abschnitts-Wegweiser (Desktop): fest in der Mitte des Fensters, links an der Inhaltskante */
+  .wayfinder {
+    position: fixed;
+    z-index: 40;
+    top: 50%;
+    left: max(1.25rem, calc((100% - 72rem) / 2 + 2rem));
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 250ms ease, visibility 0s linear 250ms;
+  }
+  .wayfinder.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .waypoint {
+    @apply relative flex min-h-[2.25rem] items-center gap-3 text-sm text-ink-muted transition-colors hover:text-ink;
+  }
+  .waypoint::before {
+    content: '';
+    @apply h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-gold-700 bg-stone transition-all duration-300;
+  }
+
+  /* Nach-oben-Knopf */
+  .to-top {
+    position: fixed;
+    z-index: 45;
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+    transition: opacity 250ms ease, transform 300ms var(--ease-out), visibility 0s linear 300ms;
+  }
+  .to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .to-top:active {
+    transform: scale(0.94);
+  }
+  .waypoint.is-active {
+    @apply text-moss;
+  }
+  .waypoint.is-active::before {
+    @apply scale-125 border-moss bg-moss;
+  }
+
+  /* Formulare */
+  .form-label {
+    @apply mb-2 block text-[1rem] font-semibold text-ink;
+  }
+  .form-input {
+    @apply min-h-[3.25rem] w-full rounded-md border border-field bg-white px-4 py-3 text-base text-ink transition placeholder:text-ink-muted/70 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20;
+  }
+}
+
+/* Lebensbaum im Kopfbereich: der eine Moment beim Laden – die Äste wachsen, dann erscheint die Krone */
+@layer utilities {
+  .grow-in path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: wachsen 1.8s var(--ease-out) 0.5s forwards;
+  }
+  .stamm-in {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: stamm 0.9s var(--ease-out) both;
+  }
+  .krone-in {
+    transform-box: fill-box;
+    transform-origin: 50% 80%;
+    animation: einblenden 1.3s var(--ease-out) 1.2s both;
+  }
+  @keyframes stamm {
+    from { transform: scaleY(0); }
+    to { transform: none; }
+  }
+  @keyframes wachsen {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes einblenden {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Bedienungshilfen: sanfte Entsprechungen statt gar keiner Rückmeldung */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grow-in path { animation: none; stroke-dashoffset: 0; }
+  .stamm-in { animation: none; }
+  .krone-in { animation: einblenden-sanft 0.4s ease both; }
+  .menu-sheet, .to-top { transform: none !important; transition: opacity 180ms, visibility 0s linear 180ms; }
+  .to-top.is-visible { transition-delay: 0s; }
+  .menu-sheet.is-open { transition-delay: 0s; }
+  .btn:active, .faq-item[open] .faq-icon { transform: none; }
+  .faq-item::details-content { transition: none; }
+  @keyframes einblenden-sanft { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header.is-scrolled { background: #edeee7; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .site-header.is-scrolled { background: #edeee7; border-bottom: 1px solid #1c231e; }
+  .btn-quiet, .form-input { border-color: #1c231e; }
+  .lead, .text-ink-muted { color: #1c231e; }
+}
