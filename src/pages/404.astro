@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Lebensbaum from '../components/Lebensbaum.astro';
 ---
@@ -12,8 +13,8 @@ import Lebensbaum from '../components/Lebensbaum.astro';
           Vielleicht hat sich die Adresse geändert oder es steckt ein Tippfehler darin. Von hier aus geht es weiter:
         </p>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href="/" class="btn-primary">Zur Startseite</a>
-          <a href="/kontakt" class="btn-quiet">Kontakt</a>
+          <a href={u('/')} class="btn-primary">Zur Startseite</a>
+          <a href={u('/kontakt')} class="btn-quiet">Kontakt</a>
         </div>
       </div>
       <Lebensbaum class="mx-auto w-48 text-gold-500/50 md:w-72" />

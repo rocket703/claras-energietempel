@@ -1,4 +1,5 @@
 ---
+import { u, stripBase } from '../lib/url';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { site, nav } from '../config/site';
@@ -15,10 +16,10 @@ const { title, description = site.description, rawTitle = false, noindex = false
 
 const fullTitle = rawTitle ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogUrl = new URL('/og-image.png', Astro.site);
+const ogUrl = new URL(u('/og-image.png'), Astro.site);
 
 const headerItems = nav.filter((i) => i.href !== '/' && i.href !== '/kontakt');
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
   href === '/' ? path === '/' : !href.includes('#') && (path === href || path.startsWith(`${href}/`));
 ---
@@ -30,11 +31,11 @@ const isCurrent = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || import.meta.env.PUBLIC_PREVIEW) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <meta name="theme-color" content="#edeee7" />
 
     <meta property="og:type" content="website" />
@@ -58,18 +59,18 @@ const isCurrent = (href: string) =>
 
     <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
       <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 lg:px-8" aria-label="Hauptnavigation">
-        <a href="/" class="rounded-full text-ink" aria-label={`${site.name} – Startseite`}>
+        <a href={u('/')} class="rounded-full text-ink" aria-label={`${site.name} – Startseite`}>
           <Logo />
         </a>
 
         <ul class="hidden items-center gap-1 lg:flex">
           {headerItems.map((item) => (
             <li>
-              <a href={item.href} class="nav-link" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              <a href={u(item.href)} class="nav-link" aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
             </li>
           ))}
           <li class="ml-3">
-            <a href="/kontakt" class="btn-primary !min-h-[2.75rem] !px-5 !text-[1rem]" aria-current={isCurrent('/kontakt') ? 'page' : undefined}>Kontakt</a>
+            <a href={u('/kontakt')} class="btn-primary !min-h-[2.75rem] !px-5 !text-[1rem]" aria-current={isCurrent('/kontakt') ? 'page' : undefined}>Kontakt</a>
           </li>
         </ul>
 
@@ -92,7 +93,7 @@ const isCurrent = (href: string) =>
           {nav.map((item) => (
             <li>
               <a
-                href={item.href}
+                href={u(item.href)}
                 class="block rounded-md px-4 py-3.5 text-lg text-ink transition-colors active:bg-ink/10 aria-[current=page]:text-moss"
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
@@ -134,11 +135,11 @@ const isCurrent = (href: string) =>
           <div>
             <h2 class="mb-4 font-display text-lg !text-gold-300">Seiten</h2>
             <ul class="space-y-1 text-[1rem]">
-              <li><a href="/" class="inline-block py-1 hover:text-stone hover:underline">Startseite</a></li>
-              <li><a href="/ueber-mich" class="inline-block py-1 hover:text-stone hover:underline">Über mich</a></li>
-              <li><a href="/kontakt" class="inline-block py-1 hover:text-stone hover:underline">Kontakt</a></li>
-              <li><a href="/impressum" class="inline-block py-1 hover:text-stone hover:underline">Impressum</a></li>
-              <li><a href="/datenschutz" class="inline-block py-1 hover:text-stone hover:underline">Datenschutz</a></li>
+              <li><a href={u('/')} class="inline-block py-1 hover:text-stone hover:underline">Startseite</a></li>
+              <li><a href={u('/ueber-mich')} class="inline-block py-1 hover:text-stone hover:underline">Über mich</a></li>
+              <li><a href={u('/kontakt')} class="inline-block py-1 hover:text-stone hover:underline">Kontakt</a></li>
+              <li><a href={u('/impressum')} class="inline-block py-1 hover:text-stone hover:underline">Impressum</a></li>
+              <li><a href={u('/datenschutz')} class="inline-block py-1 hover:text-stone hover:underline">Datenschutz</a></li>
             </ul>
           </div>
 
@@ -161,8 +162,8 @@ const isCurrent = (href: string) =>
         <div class="mt-8 flex flex-col justify-between gap-3 border-t border-stone/10 pt-6 text-sm text-stone/60 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}, {site.owner}</p>
           <p class="flex gap-5">
-            <a href="/impressum" class="inline-block py-1 hover:text-stone hover:underline">Impressum</a>
-            <a href="/datenschutz" class="inline-block py-1 hover:text-stone hover:underline">Datenschutz</a>
+            <a href={u('/impressum')} class="inline-block py-1 hover:text-stone hover:underline">Impressum</a>
+            <a href={u('/datenschutz')} class="inline-block py-1 hover:text-stone hover:underline">Datenschutz</a>
           </p>
         </div>
       </div>

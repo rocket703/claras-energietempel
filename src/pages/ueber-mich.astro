@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import BildPlatzhalter from '../components/BildPlatzhalter.astro';
@@ -79,7 +80,7 @@ const stationen = [
       <p class="lead mt-4 max-w-[34rem]">Rufen Sie mich an oder schreiben Sie mir, unverbindlich und in Ruhe.</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href={`tel:${site.mobile.href}`} class="btn-primary">Anrufen: {site.mobile.display}</a>
-        <a href="/#ablauf" class="btn-quiet">So läuft eine Sitzung ab</a>
+        <a href={u('/#ablauf')} class="btn-quiet">So läuft eine Sitzung ab</a>
       </div>
     </div>
   </section>

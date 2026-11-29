@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Emblem from '../components/Emblem.astro';
 import Lebensbaum from '../components/Lebensbaum.astro';
@@ -58,7 +59,7 @@ const wegpunkte = [
           Sanft, vertraulich und in Ihrem Tempo, bei mir vor Ort oder aus der Ferne per Telefon.
         </p>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-          <a href="/kontakt" class="btn-primary">Unverbindlich anfragen</a>
+          <a href={u('/kontakt')} class="btn-primary">Unverbindlich anfragen</a>
           <a href={`tel:${site.mobile.href}`} class="btn-quiet">
             <svg class="h-[1.1rem] w-[1.1rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" /><path stroke-linecap="round" d="M11 18h2" /></svg>
             {site.mobile.display}
@@ -95,7 +96,7 @@ const wegpunkte = [
               lösen und mehr Leichtigkeit in ihr Leben zu bringen.
             </p>
           </div>
-          <a href="/ueber-mich" class="link mt-8 inline-block">Mehr über mich</a>
+          <a href={u('/ueber-mich')} class="link mt-8 inline-block">Mehr über mich</a>
         </div>
         <figure class="mx-auto w-full max-w-[19rem] md:order-first md:max-w-none">
           <BildPlatzhalter label="Clarissa mit Hund" class="aspect-[4/5] rounded-b-lg rounded-t-full" />
@@ -253,7 +254,7 @@ const wegpunkte = [
           </div>
         </dl>
         <p class="mt-10 text-ink-muted">
-          Lieber schriftlich? <a href="/kontakt" class="link">Nachricht schreiben</a> oder per E-Mail an
+          Lieber schriftlich? <a href={u('/kontakt')} class="link">Nachricht schreiben</a> oder per E-Mail an
           <a href={`mailto:${site.email}`} class="link break-all">{site.email}</a>
         </p>
       </section>
